@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Guida delle Pochette 🍮</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --caramello:#c98a4b;
+    --cognac:#9a5a2b;
+    --cioccolato:#5d3520;
+    --senape:#d4a02a;
+    --panna:#f5e6c8;
+    --crema:#faf0dc;
+    --rosa70:#e8a87c;
+    --verde70:#8a7d3a;
+    --arancio70:#d96a2c;
+    --rosso-cuore:#c7372f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{overflow-x:hidden;scroll-behavior:smooth;}
+  body{
+    font-family:'Fraunces',serif;
+    background:var(--crema);
+    color:var(--cioccolato);
+    line-height:1.5;
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(217,106,44,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 30%, rgba(212,160,42,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 30% 80%, rgba(154,90,43,0.08) 0%, transparent 40%);
+    padding-bottom:80px;
+  }
+  .container{max-width:480px;margin:0 auto;padding:0 18px;}
+
+  /* ============ PROGRESS BAR ============ */
+  .progress{
+    position:fixed;
+    top:0;left:0;right:0;
+    height:4px;
+    background:rgba(93,53,32,0.1);
+    z-index:1000;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--senape), var(--arancio70), var(--cognac));
+    width:0%;
+    transition:width 0.1s;
+  }
+
+  /* ============ STICKY NAV ============ */
+  .sticky-nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--cioccolato);
+    padding:10px 12px;
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+    border-bottom:2px solid var(--caramello);
+  }
+  .sticky-nav::-webkit-scrollbar{display:none;}
+  .nav-chip{
+    background:var(--panna);
+    color:var(--cioccolato);
+    border:none;
+    padding:8px 14px;
+    border-radius:20px;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:13px;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:all 0.15s;
+    flex-shrink:0;
+    border:2px solid transparent;
+  }
+  .nav-chip:active{transform:scale(0.95);}
+  .nav-chip.active{
+    background:var(--arancio70);
+    color:var(--panna);
+    border-color:var(--senape);
+  }
+  .nav-chip .count{
+    display:inline-block;
+    background:var(--cognac);
+    color:var(--panna);
+    padding:1px 6px;
+    border-radius:10px;
+    font-size:11px;
+    margin-left:4px;
+  }
+  .nav-chip.active .count{
+    background:var(--cioccolato);
+  }
+
+  /* ============ COPERTINA ============ */
+  .cover{
+    text-align:center;
+    padding:46px 18px 56px;
+    background: linear-gradient(180deg, var(--caramello) 0%, var(--cognac) 100%);
+    color:var(--panna);
+    position:relative;
+    overflow:hidden;
+    border-bottom-left-radius:50% 30px;
+    border-bottom-right-radius:50% 30px;
+  }
+  .cover::before{
+    content:'';
+    position:absolute;
+    top:-50px;left:-50px;right:-50px;bottom:-50px;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(245,230,200,0.15) 0%, transparent 8%),
+      radial-gradient(circle at 80% 60%, rgba(245,230,200,0.12) 0%, transparent 8%),
+      radial-gradient(circle at 50% 90%, rgba(245,230,200,0.1) 0%, transparent 8%);
+    pointer-events:none;
+  }
+  .cover-emoji{
+    font-size:60px;
+    display:block;
+    margin-bottom:10px;
+    filter: drop-shadow(2px 4px 0 rgba(93,53,32,0.3));
+  }
+  .cover h1{
+    font-family:'Bungee Shade', cursive;
+    font-size:38px;
+    line-height:1;
+    letter-spacing:1px;
+    margin-bottom:14px;
+    text-shadow: 3px 3px 0 var(--cioccolato);
+  }
+  .cover-sub{
+    font-family:'Caveat',cursive;
+    font-size:24px;
+    line-height:1.2;
+    color:var(--panna);
+    max-width:300px;
+    margin:0 auto;
+    transform:rotate(-2deg);
+  }
+
+  /* ============ HOW TO USE ============ */
+  .howto{
+    margin:24px 18px;
+    background:var(--panna);
+    border-radius:20px;
+    padding:18px 20px;
+    border:2px dashed var(--cognac);
+    text-align:center;
+  }
+  .howto h3{
+    font-family:'Caveat',cursive;
+    font-size:24px;
+    color:var(--arancio70);
+    margin-bottom:8px;
+  }
+  .howto p{
+    font-size:14px;
+    color:var(--cioccolato);
+    line-height:1.4;
+  }
+  .howto .icon-row{
+    display:flex;
+    justify-content:space-around;
+    margin-top:14px;
+    gap:8px;
+  }
+  .howto .icon-row > div{
+    flex:1;
+    font-size:11px;
+    color:var(--cognac);
+    font-weight:700;
+  }
+  .howto .icon-row .ico{
+    font-size:22px;
+    display:block;
+    margin-bottom:4px;
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  .section-header{
+    text-align:center;
+    padding:30px 18px 4px;
+    scroll-margin-top:70px;
+  }
+  .section-header h2{
+    font-family:'Bungee Shade',cursive;
+    font-size:28px;
+    color:var(--cognac);
+    line-height:1;
+    text-shadow: 2px 2px 0 var(--senape);
+    margin-bottom:6px;
+  }
+  .section-header .tagline{
+    font-family:'Caveat',cursive;
+    font-size:20px;
+    color:var(--arancio70);
+    transform:rotate(-2deg);
+    display:inline-block;
+  }
+  .section-header .squiggle{
+    font-size:20px;
+    letter-spacing:6px;
+    color:var(--caramello);
+    margin-top:8px;
+  }
+
+  /* ============ CARD POCHETTE ============ */
+  .card{
+    background:var(--panna);
+    margin:16px 0;
+    border-radius:22px;
+    padding:18px 18px 16px;
+    box-shadow: 0 6px 0 rgba(93,53,32,0.15), 4px 4px 0 var(--cognac);
+    border:3px solid var(--cioccolato);
+    position:relative;
+    transition:transform 0.2s, opacity 0.3s;
+  }
+  .card.hidden{
+    display:none;
+  }
+  .card.pick{
+    background:linear-gradient(135deg, #fff5dc 0%, #f5d89a 100%);
+    border-color:var(--arancio70);
+    box-shadow: 0 6px 0 rgba(217,106,44,0.3), 4px 4px 0 var(--arancio70);
+  }
+  .card-top{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .bag-svg{
+    width:64px;
+    height:64px;
+    flex-shrink:0;
+    filter: drop-shadow(2px 2px 0 rgba(93,53,32,0.2));
+  }
+  .card-info{
+    flex:1;
+    min-width:0;
+  }
+  .card-num-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:4px;
+  }
+  .card-number{
+    background:var(--cognac);
+    color:var(--panna);
+    width:26px;height:26px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Bungee Shade',cursive;
+    font-size:13px;
+    flex-shrink:0;
+    border:2px solid var(--cioccolato);
+  }
+  .pick .card-number{
+    background:var(--arancio70);
+    border-color:var(--cioccolato);
+  }
+  .pick-badge{
+    background:var(--arancio70);
+    color:var(--panna);
+    padding:3px 9px;
+    border-radius:12px;
+    font-family:'Bungee Shade',cursive;
+    font-size:10px;
+    letter-spacing:0.5px;
+    border:2px solid var(--cioccolato);
+  }
+  .brand{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:16px;
+    color:var(--cioccolato);
+    line-height:1.15;
+    margin-bottom:4px;
+  }
+  .price{
+    font-family:'Bungee Shade',cursive;
+    font-size:20px;
+    color:var(--arancio70);
+    line-height:1;
+  }
+  .heart-btn{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:var(--panna);
+    border:2px solid var(--cognac);
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:all 0.2s;
+    z-index:2;
+  }
+  .heart-btn:active{transform:scale(0.85);}
+  .heart-btn svg{
+    width:20px;
+    height:20px;
+    fill:none;
+    stroke:var(--cognac);
+    stroke-width:2.5;
+    transition:all 0.3s;
+  }
+  .heart-btn.loved{
+    background:var(--rosso-cuore);
+    border-color:var(--cioccolato);
+    animation:bounce 0.4s ease;
+  }
+  .heart-btn.loved svg{
+    fill:var(--panna);
+    stroke:var(--panna);
+  }
+  @keyframes bounce{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+  }
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+    margin:10px 0 10px;
+  }
+  .tag{
+    background:var(--caramello);
+    color:var(--panna);
+    padding:2px 9px;
+    border-radius:10px;
+    font-size:11px;
+    font-weight:700;
+  }
+  .tag.dim{background:var(--verde70);}
+  .tag.cap{background:var(--cognac);}
+  .tag.warn{background:var(--rosso-cuore);}
+  .desc{
+    font-size:14px;
+    color:var(--cioccolato);
+    margin-bottom:12px;
+    font-style:italic;
+  }
+  .desc::before{content:'„ ';color:var(--arancio70);font-size:22px;font-weight:900;}
+  .why{
+    background:var(--crema);
+    border-left:4px solid var(--senape);
+    padding:9px 12px;
+    border-radius:0 12px 12px 0;
+    font-size:13px;
+    margin-bottom:12px;
+  }
+  .why strong{color:var(--cognac);font-family:'Caveat',cursive;font-size:17px;display:block;margin-bottom:2px;}
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    background:var(--cioccolato);
+    color:var(--panna);
+    padding:11px;
+    border-radius:13px;
+    text-decoration:none;
+    font-family:'Bungee Shade',cursive;
+    font-size:13px;
+    letter-spacing:0.8px;
+    border:2px solid var(--cioccolato);
+    box-shadow:3px 3px 0 var(--caramello);
+    transition:all 0.15s;
+  }
+  .btn:active{
+    transform:translate(2px,2px);
+    box-shadow:1px 1px 0 var(--caramello);
+  }
+  .pick .btn{
+    background:var(--arancio70);
+    box-shadow:3px 3px 0 var(--cioccolato);
+  }
+
+  /* ============ FAVORITI BAR (FLOATING) ============ */
+  .fav-bar{
+    position:fixed;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%) translateY(120px);
+    background:var(--cioccolato);
+    color:var(--panna);
+    border-radius:28px;
+    padding:10px 16px 10px 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 6px 16px rgba(0,0,0,0.25);
+    border:2px solid var(--arancio70);
+    cursor:pointer;
+    transition:transform 0.4s ease;
+    z-index:99;
+    max-width:90%;
+  }
+  .fav-bar.visible{
+    transform:translateX(-50%) translateY(0);
+  }
+  .fav-bar:active{transform:translateX(-50%) translateY(0) scale(0.96);}
+  .fav-bar .heart{
+    color:var(--rosso-cuore);
+    font-size:18px;
+  }
+  .fav-bar .text{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:14px;
+  }
+  .fav-bar .arrow{
+    font-size:18px;
+    margin-left:2px;
+  }
+
+  /* ============ ALERT/EVITA ============ */
+  .alert,.evita{
+    border-radius:22px;
+    padding:22px 20px;
+    margin:24px 0;
+    border:3px solid var(--cioccolato);
+    box-shadow: 4px 4px 0 var(--cioccolato);
+  }
+  .alert{
+    background: linear-gradient(135deg, var(--senape) 0%, var(--arancio70) 100%);
+    color:var(--cioccolato);
+  }
+  .evita{
+    background:var(--cioccolato);
+    color:var(--panna);
+    border-color:var(--cognac);
+    box-shadow: 4px 4px 0 var(--cognac);
+  }
+  .alert h3,.evita h3{
+    font-family:'Bungee Shade',cursive;
+    font-size:20px;
+    margin-bottom:12px;
+    line-height:1;
+  }
+  .evita h3{color:var(--senape);}
+  .alert ul,.evita ul{list-style:none;padding:0;}
+  .alert li,.evita li{
+    padding:5px 0 5px 26px;
+    position:relative;
+    font-size:14px;
+  }
+  .alert li::before{
+    content:'⚠️';position:absolute;left:0;top:5px;
+  }
+  .evita li::before{
+    content:'✗';position:absolute;left:4px;top:3px;
+    color:var(--rosa70);font-weight:900;font-size:17px;
+  }
+
+  /* ============ FAVORITES SUMMARY ============ */
+  .fav-summary{
+    background: linear-gradient(135deg, #fff5dc 0%, var(--rosa70) 100%);
+    border:3px solid var(--rosso-cuore);
+    border-radius:22px;
+    padding:22px 18px;
+    margin:24px 0;
+    box-shadow:4px 4px 0 var(--cognac);
+  }
+  .fav-summary h3{
+    font-family:'Bungee Shade',cursive;
+    font-size:22px;
+    color:var(--cioccolato);
+    line-height:1;
+    margin-bottom:12px;
+    text-align:center;
+    text-shadow:2px 2px 0 var(--panna);
+  }
+  .fav-summary .empty{
+    text-align:center;
+    font-style:italic;
+    color:var(--cognac);
+    font-size:14px;
+    padding:8px 0;
+  }
+  .fav-list{
+    list-style:none;
+    padding:0;
+  }
+  .fav-list li{
+    background:var(--panna);
+    border:2px solid var(--cognac);
+    border-radius:12px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:14px;
+    font-weight:700;
+    color:var(--cioccolato);
+  }
+  .fav-list .fav-price{
+    font-family:'Bungee Shade',cursive;
+    color:var(--arancio70);
+    font-size:14px;
+  }
+  .share-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    background:#25d366;
+    color:white;
+    padding:12px;
+    border-radius:14px;
+    text-decoration:none;
+    font-family:'Bungee Shade',cursive;
+    font-size:14px;
+    letter-spacing:0.5px;
+    margin-top:14px;
+    border:2px solid var(--cioccolato);
+    box-shadow:3px 3px 0 var(--cioccolato);
+    cursor:pointer;
+    width:100%;
+    border:0;
+    border:2px solid var(--cioccolato);
+  }
+  .share-btn:active{
+    transform:translate(2px,2px);
+    box-shadow:1px 1px 0 var(--cioccolato);
+  }
+
+  /* ============ VERDETTO ============ */
+  .verdetto{
+    background: linear-gradient(180deg, var(--cognac) 0%, var(--cioccolato) 100%);
+    color:var(--panna);
+    padding:46px 24px;
+    text-align:center;
+    margin-top:30px;
+    border-top-left-radius:50% 30px;
+    border-top-right-radius:50% 30px;
+  }
+  .verdetto-emoji{font-size:44px;display:block;margin-bottom:14px;}
+  .verdetto h3{
+    font-family:'Bungee Shade',cursive;
+    font-size:26px;
+    line-height:1.1;
+    margin-bottom:14px;
+    text-shadow: 2px 2px 0 var(--arancio70);
+  }
+  .verdetto p{
+    font-family:'Caveat',cursive;
+    font-size:22px;
+    line-height:1.3;
+    color:var(--panna);
+    max-width:340px;
+    margin:0 auto 14px;
+  }
+  .firma{
+    font-family:'Caveat',cursive;
+    font-size:30px;
+    color:var(--senape);
+    transform:rotate(-3deg);
+    display:inline-block;
+    margin-top:8px;
+  }
+
+  .stripes{
+    height:14px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--caramello) 0 24px,
+      var(--senape) 24px 48px,
+      var(--cognac) 48px 72px,
+      var(--arancio70) 72px 96px
+    );
+  }
+
+  /* TOAST */
+  .toast{
+    position:fixed;
+    bottom:80px;
+    left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:var(--cioccolato);
+    color:var(--panna);
+    padding:10px 18px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:700;
+    border:2px solid var(--senape);
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    transition:transform 0.3s;
+    z-index:200;
+    pointer-events:none;
+  }
+  .toast.show{
+    transform:translateX(-50%) translateY(0);
+  }
+
+  /* ONBOARDING MODAL */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(93,53,32,0.7);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+    padding:20px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.4s;
+  }
+  .modal-overlay.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .modal{
+    background:var(--panna);
+    border:4px solid var(--cioccolato);
+    border-radius:24px;
+    padding:30px 24px 24px;
+    max-width:380px;
+    width:100%;
+    text-align:center;
+    box-shadow:6px 6px 0 var(--arancio70);
+    transform:scale(0.8) rotate(-2deg);
+    transition:transform 0.4s;
+    position:relative;
+  }
+  .modal-overlay.show .modal{
+    transform:scale(1) rotate(0);
+  }
+  .modal-emoji{
+    font-size:48px;
+    display:block;
+    margin-bottom:8px;
+  }
+  .modal h3{
+    font-family:'Bungee Shade',cursive;
+    font-size:24px;
+    color:var(--cognac);
+    line-height:1;
+    margin-bottom:16px;
+    text-shadow:2px 2px 0 var(--senape);
+  }
+  .modal-step{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--crema);
+    padding:10px 14px;
+    border-radius:14px;
+    margin-bottom:8px;
+    text-align:left;
+    border:2px solid var(--caramello);
+  }
+  .modal-step .step-num{
+    background:var(--arancio70);
+    color:var(--panna);
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Bungee Shade',cursive;
+    font-size:14px;
+    flex-shrink:0;
+    border:2px solid var(--cioccolato);
+  }
+  .modal-step .step-text{
+    font-size:14px;
+    color:var(--cioccolato);
+    line-height:1.3;
+  }
+  .modal-step .step-text strong{
+    color:var(--cognac);
+  }
+  .modal-btn{
+    margin-top:18px;
+    background:var(--arancio70);
+    color:var(--panna);
+    border:2px solid var(--cioccolato);
+    padding:13px 26px;
+    border-radius:14px;
+    font-family:'Bungee Shade',cursive;
+    font-size:15px;
+    letter-spacing:0.8px;
+    box-shadow:3px 3px 0 var(--cioccolato);
+    cursor:pointer;
+    width:100%;
+  }
+  .modal-btn:active{
+    transform:translate(2px,2px);
+    box-shadow:1px 1px 0 var(--cioccolato);
+  }
+
+  @media (max-width:380px){
+    .cover h1{font-size:32px;}
+    .cover-sub{font-size:20px;}
+    .section-header h2{font-size:24px;}
+    .price{font-size:18px;}
+    .brand{font-size:15px;}
+    .bag-svg{width:54px;height:54px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <span class="modal-emoji">👜✨</span>
+    <h3>BENVENUTA<br>NELLA GUIDA!</h3>
+    <div class="modal-step">
+      <div class="step-num">1</div>
+      <div class="step-text">Sfoglia le <strong>16 pochette</strong> selezionate per i tuoi tacchi caramello</div>
+    </div>
+    <div class="modal-step">
+      <div class="step-num">2</div>
+      <div class="step-text">Tocca il <strong>cuoricino ❤</strong> sulle tue preferite per salvarle</div>
+    </div>
+    <div class="modal-step">
+      <div class="step-num">3</div>
+      <div class="step-text">Alla fine <strong>scarichi la lista</strong> con i link da incollare nelle Note 📝</div>
+    </div>
+    <button class="modal-btn" onclick="closeModal()">SI, COMINCIAMO! →</button>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- COPERTINA -->
+<header class="cover">
+  <span class="cover-emoji">👜</span>
+  <h1>LA GUIDA<br>DELLE<br>POCHETTE</h1>
+  <p class="cover-sub">~ per i tuoi tacchi caramello ~</p>
+</header>
+
+<div class="stripes"></div>
+
+<!-- STICKY NAV / FILTRI -->
+<nav class="sticky-nav" id="stickyNav">
+  <button class="nav-chip active" data-filter="all">Tutte <span class="count" id="countAll">16</span></button>
+  <button class="nav-chip" data-filter="pick">★ Top Pick <span class="count">6</span></button>
+  <button class="nav-chip" data-filter="cheap">Sotto 40€ <span class="count" id="countCheap">7</span></button>
+  <button class="nav-chip" data-filter="capienti">Capienti <span class="count">7</span></button>
+  <button class="nav-chip" data-filter="loved">❤️ Salvate <span class="count" id="countLoved">0</span></button>
+</nav>
+
+<!-- HOW TO USE -->
+<div class="howto">
+  <h3>~ come funziona ~</h3>
+  <p>Scrolla, tocca il <strong>cuoricino</strong> sulle tue preferite e in fondo le ritrovi tutte insieme da mandarmi 💌</p>
+  <div class="icon-row">
+    <div><span class="ico">👀</span>Sfoglia</div>
+    <div><span class="ico">❤️</span>Salva</div>
+    <div><span class="ico">💬</span>Condividi</div>
+  </div>
+</div>
+
+<!-- ============ SEZIONE 1: LUSSUOSE ============ -->
+<div class="section-header" id="lussuose">
+  <h2>LE LUSSUOSE</h2>
+  <span class="tagline">~ da 39€ a 130€ ~</span>
+  <div class="squiggle">~ ✿ ~ ✿ ~</div>
+</div>
+
+<div class="container" id="cardsContainer">
+  <!-- Le card vengono generate da JS -->
+</div>
+
+<div class="stripes"></div>
+
+<!-- ============ SEZIONE 2: FURBETTE ============ -->
+<div class="section-header" id="furbette">
+  <h2>LE FURBETTE</h2>
+  <span class="tagline">~ tutte sotto i 60€ ~</span>
+  <div class="squiggle">~ ✿ ~ ✿ ~</div>
+</div>
+
+<div class="container" id="cardsContainer2">
+  <!-- Le card vengono generate da JS -->
+</div>
+
+<div class="container">
+
+  <!-- ALERT CAPIENZA -->
+  <div class="alert">
+    <h3>OCCHIO ALLA CAPIENZA</h3>
+    <ul>
+      <li>L'iPhone 15 Plus è grande (16×7,8 cm), tienilo a mente!</li>
+      <li><strong>Spaziose ✓</strong> nn. 2, 5, 7, 8, 9, 13, 16</li>
+      <li><strong>Strette ⚠</strong> nn. 1, 4, 6, 11, 12, 14 — entra ma non comodissimo</li>
+      <li>Soluzione: orienta in diagonale o scegli le ampie!</li>
+    </ul>
+  </div>
+
+  <!-- COSA EVITARE -->
+  <div class="evita">
+    <h3>COSA EVITARE</h3>
+    <ul>
+      <li>Hardware argento/acciaio freddo (sì all'oro!)</li>
+      <li>Colori contrastanti: nero totale, pastelli, rosso acceso</li>
+      <li>Materiali lucidi/plastici o canvas casual</li>
+      <li>Borse troppo sporty (zaini, secchielli giganti)</li>
+      <li>Glitter eccessivo o shiny metallizzati</li>
+    </ul>
+  </div>
+
+  <!-- LE TUE PREFERITE -->
+  <div class="fav-summary" id="favSummary">
+    <h3>❤️ LE TUE PREFERITE</h3>
+    <div id="favContent">
+      <p class="empty">Nessuna ancora salvata!<br>Tocca il cuoricino sulle borse che ti piacciono ✨</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- VERDETTO FINALE -->
+<section class="verdetto">
+  <span class="verdetto-emoji">🍮 ✨ 👜</span>
+  <h3>E ORA<br>TOCCA A TE!</h3>
+  <p>Le mie preferite sono le n.1, 2, 3 (lussuose) e n.9, 10, 11 (furbette).</p>
+  <p>Tu quale pochette sei? 💌</p>
+  <span class="firma">~ con amore ~</span>
+  <button onclick="downloadPage()" style="margin-top:24px;background:var(--senape);color:var(--cioccolato);border:2px solid var(--cioccolato);padding:14px 22px;border-radius:14px;font-family:'Bungee Shade',cursive;font-size:14px;letter-spacing:0.8px;box-shadow:3px 3px 0 var(--cioccolato);cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+    ⬇ SCARICA LA GUIDA
+  </button>
+</section>
+
+<div class="stripes"></div>
+
+<!-- BARRA FAVORITI FLUTTUANTE -->
+<div class="fav-bar" id="favBar" onclick="document.getElementById('favSummary').scrollIntoView({behavior:'smooth',block:'center'})">
+  <span class="heart">❤</span>
+  <span class="text" id="favBarText">0 preferite</span>
+  <span class="arrow">→</span>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ DATI BORSE ============
+const bags = [
+  {n:1,sec:'lux',pick:true,brand:'Zara',model:'Pochette in Pelle Marrone',price:'69,95 €',priceNum:69.95,mat:'Pelle vera',dim:'26×18×6 cm',cap:'spaziosa',color:'#9a5a2b',shape:'flap',
+   desc:'Classica, timeless, il match cromatico più diretto con i tuoi tacchi.',
+   why:'stessa tonalità cognac delle scarpe, forma flap elegante da sera, capienza perfetta.',
+   url:'https://www.zara.com/it/it/search?searchTerm=pochette+pelle+marrone',shop:'ZARA'},
+  {n:2,sec:'lux',pick:true,brand:'David Jones',model:'Pochette Cognac',price:'39,00 €',priceNum:39,mat:'Fintapelle',dim:'24×22×12 cm',cap:'spaziosa',color:'#c98a4b',shape:'soft',
+   desc:'La capiente regina del rapporto qualità-prezzo.',
+   why:'enorme, scomparto cellulare dedicato, tracolla opzionale, colore cognac spot-on.',
+   url:'https://www.zalando.it/catalogo/?q=david+jones+pochette+cognac',shop:'ZALANDO'},
+  {n:3,sec:'lux',pick:true,brand:'Pierotucci',model:'Convertible Clutch Tan',price:'89,00 €',priceNum:89,mat:'Nappa italiana',dim:'24×12 cm',cap:'media',color:'#b87842',shape:'flap',
+   desc:'Lusso artigianale fiorentino sotto i 100€. Sì, esiste.',
+   why:'nappa morbida fatta a mano a Firenze, convertibile clutch/crossbody.',
+   url:'https://www.pierotucci.com/',shop:'PIEROTUCCI'},
+  {n:4,sec:'lux',pick:false,brand:'Liu Jo',model:'Pochette Marrone',price:'130,00 €',priceNum:130,mat:'Fintapelle',dim:'22×16×4 cm',cap:'stretta',color:'#7a4a25',shape:'flap',
+   desc:'Il brand italiano mid-range che non sbaglia mai.',
+   why:'chiusura magnetica, scomparto cellulare, marrone elegante.',
+   url:'https://www.zalando.it/catalogo/?q=liu+jo+pochette+marrone',shop:'ZALANDO'},
+  {n:5,sec:'lux',pick:false,brand:'GAeLLE',model:'Pochette Tracollina Moka',price:'80,75 €',priceNum:80.75,mat:'Raffia',dim:'39×18×13 cm',cap:'spaziosa',color:'#8a5a35',shape:'soft',
+   desc:'Capiente, versatile, con quel tocco bohémien anni \'70.',
+   why:'ampia per tutti gli essentials, marrone caldo, perfetta cocktail.',
+   url:'https://www.zalando.it/catalogo/?q=gaelle+pochette',shop:'ZALANDO'},
+  {n:6,sec:'lux',pick:false,brand:'Italian Handbags',model:'Leather Clutch',price:'125,00 €',priceNum:125,mat:'Pelle vegetale',dim:'22×13×3 cm',cap:'stretta',color:'#9a6238',shape:'flap',
+   desc:'Vera pelle artigianale italiana fatta a Firenze.',
+   why:'design classico evening clutch con manico posteriore.',
+   url:'https://www.amazon.it/s?k=italian+handbags+leather+clutch+brown+florence',shop:'AMAZON'},
+  {n:7,sec:'lux',pick:false,brand:'Chicca Borse',model:'Pochette Scamosciata',price:'34,90 €',priceNum:34.90,mat:'Scamosciata',dim:'27×18×12 cm',cap:'spaziosa',color:'#a06840',shape:'soft',
+   desc:'Pelle scamosciata morbida, dimensioni generose, prezzino mini.',
+   why:'stile pouch elegante, super capiente, qualità sorprendente.',
+   url:'https://www.chiccaborse.it/',shop:'CHICCA BORSE'},
+  {n:8,sec:'lux',pick:false,brand:'Chicca Borse',model:'Pochette Cioccolato',price:'~59,00 €',priceNum:59,mat:'Pelle',dim:'17×34×6 cm',cap:'spaziosa',color:'#5d3520',shape:'soft',
+   desc:'Cioccolato fondente in versione borsa.',
+   why:'tonalità calda profonda, capiente e allungata, stile italiano.',
+   url:'https://www.zalando.it/catalogo/?q=chicca+borse+pochette+cioccolato',shop:'ZALANDO'},
+  {n:9,sec:'fur',pick:true,brand:'Bosanova',model:'Pochette Marron Intrecciata',price:'38,99 €',priceNum:38.99,mat:'Tessuto',dim:'11×25×3 cm',cap:'spaziosa',color:'#a26a3a',shape:'flap',
+   desc:'L\'iPhone ci entra comodo + intreccio raffinato = match perfetto.',
+   why:'scomparto cellulare dedicato, marron cognac caldo, qualità imbattibile.',
+   url:'https://www.zalando.it/catalogo/?q=bosanova+pochette+marron',shop:'ZALANDO'},
+  {n:10,sec:'fur',pick:true,brand:'PHILOMENA',model:'Ruched Pouch Caffè',price:'~29,99 €',priceNum:29.99,mat:'Pelle vegana',dim:'~24×13 cm',cap:'media',color:'#8a4f28',shape:'soft',
+   desc:'Lo stile soft pouch ruched che è ovunque su Instagram.',
+   why:'il look "pouch" da diva sotto i 30€, leggera e morbida.',
+   url:'https://www.amazon.it/s?k=philomena+ruched+pouch+caffe',shop:'AMAZON'},
+  {n:11,sec:'fur',pick:true,brand:'Zara',model:'Pochette XL in Pelle',price:'35,95 €',priceNum:35.95,mat:'Pelle vera',dim:'10×19 cm',cap:'stretta',color:'#a36835',shape:'flap',
+   desc:'Pelle vera Zara a meno di 40€. Strappo al cuore (in senso buono).',
+   why:'minimal, elegante, tracolla removibile per versatilità.',
+   url:'https://www.zara.com/it/it/search?searchTerm=pochette+xl+pelle',shop:'ZARA'},
+  {n:12,sec:'fur',pick:false,brand:'Diana&Co',model:'Pochette Cognac',price:'50,00 €',priceNum:50,mat:'Fintapelle',dim:'13×19×7 cm',cap:'stretta',color:'#b07442',shape:'flap',
+   desc:'Con fibbia + pompon oro, perché la sera vuole un piccolo dramma.',
+   why:'cognac spot-on, dettaglio dorato carino, tracolla removibile.',
+   url:'https://www.zalando.it/catalogo/?q=diana+co+pochette+cognac',shop:'ZALANDO'},
+  {n:13,sec:'fur',pick:false,brand:'David Jones',model:'Pochette Cognac (eco)',price:'39,00 €',priceNum:39,mat:'Fintapelle',dim:'24×22×12 cm',cap:'spaziosa',color:'#bf8550',shape:'soft',
+   desc:'La sorella minore della n.2, stessa capienza incredibile.',
+   why:'miglior budget per chi vuole spazio + scomparto cellulare.',
+   url:'https://www.zalando.it/catalogo/?q=david+jones+pochette',shop:'ZALANDO'},
+  {n:14,sec:'fur',pick:false,brand:'Pierotucci',model:'Pochette Rettangolare',price:'49,00 €',priceNum:49,mat:'Nappa italiana',dim:'~24×13 cm',cap:'stretta',color:'#9d6238',shape:'flap',
+   desc:'Artigianato fiorentino sotto i 50€, rara meraviglia.',
+   why:'pelle vera marrone calda, made in Firenze, prezzo umano.',
+   url:'https://www.pierotucci.com/',shop:'PIEROTUCCI'},
+  {n:15,sec:'fur',pick:false,brand:'fi9®',model:'Pochette Scamosciata',price:'~25-35 €',priceNum:30,mat:'Scamosciato',dim:'~24 cm',cap:'media',color:'#a87852',shape:'soft',
+   desc:'Effetto suede cognac al prezzo di una pizza con birra.',
+   why:'super soft, stile clutch minimal, recensioni ottime.',
+   url:'https://www.amazon.it/s?k=fi9+pochette+scamosciata+marrone',shop:'AMAZON'},
+  {n:16,sec:'fur',pick:false,brand:'Chicca Borse',model:'Pochette Cioccolato',price:'59,00 €',priceNum:59,mat:'Pelle',dim:'17×34×6 cm',cap:'spaziosa',color:'#6d3f25',shape:'soft',
+   desc:'La cioccolatosa allungata, made in Italy.',
+   why:'tonalità cioccolato calda, capiente, stile pouch italiano.',
+   url:'https://www.zalando.it/catalogo/?q=chicca+borse+pochette',shop:'ZALANDO'},
+];
+
+// ============ SVG BORSETTE ============
+function bagSVG(color, shape){
+  if(shape === 'soft'){
+    // Soft pouch / ruched bag
+    return `<svg class="bag-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g${color.replace('#','')}" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="${lighten(color,15)}"/>
+          <stop offset="100%" stop-color="${darken(color,15)}"/>
+        </linearGradient>
+      </defs>
+      <path d="M 12 22 Q 14 18 18 18 L 46 18 Q 50 18 52 22 L 54 50 Q 54 56 48 56 L 16 56 Q 10 56 10 50 Z" fill="url(#g${color.replace('#','')})" stroke="#5d3520" stroke-width="1.5"/>
+      <path d="M 16 24 Q 22 28 32 28 Q 42 28 48 24" stroke="${darken(color,10)}" stroke-width="1" fill="none" opacity="0.6"/>
+      <path d="M 14 32 Q 24 36 32 36 Q 40 36 50 32" stroke="${darken(color,10)}" stroke-width="1" fill="none" opacity="0.6"/>
+      <path d="M 14 42 Q 24 46 32 46 Q 40 46 50 42" stroke="${darken(color,10)}" stroke-width="1" fill="none" opacity="0.6"/>
+      <circle cx="32" cy="20" r="2" fill="#d4a02a" stroke="#5d3520" stroke-width="0.8"/>
+      <path d="M 22 18 Q 32 8 42 18" stroke="${darken(color,20)}" stroke-width="1.5" fill="none"/>
+    </svg>`;
+  } else {
+    // Flap bag classico
+    return `<svg class="bag-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gf${color.replace('#','')}" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="${lighten(color,15)}"/>
+          <stop offset="100%" stop-color="${darken(color,15)}"/>
+        </linearGradient>
+      </defs>
+      <rect x="10" y="22" width="44" height="32" rx="4" fill="url(#gf${color.replace('#','')})" stroke="#5d3520" stroke-width="1.5"/>
+      <path d="M 10 22 L 10 36 Q 10 40 14 40 L 50 40 Q 54 40 54 36 L 54 22" fill="${darken(color,8)}" stroke="#5d3520" stroke-width="1.5"/>
+      <rect x="28" y="36" width="8" height="6" rx="1" fill="#d4a02a" stroke="#5d3520" stroke-width="1"/>
+      <path d="M 18 22 Q 18 12 32 12 Q 46 12 46 22" stroke="${darken(color,20)}" stroke-width="2" fill="none"/>
+    </svg>`;
+  }
+}
+
+function lighten(hex, percent){
+  const num = parseInt(hex.replace('#',''),16);
+  const amt = Math.round(2.55 * percent);
+  const R = Math.min(255, (num >> 16) + amt);
+  const G = Math.min(255, (num >> 8 & 0x00FF) + amt);
+  const B = Math.min(255, (num & 0x0000FF) + amt);
+  return '#' + (0x1000000 + R*0x10000 + G*0x100 + B).toString(16).slice(1);
+}
+function darken(hex, percent){
+  const num = parseInt(hex.replace('#',''),16);
+  const amt = Math.round(2.55 * percent);
+  const R = Math.max(0, (num >> 16) - amt);
+  const G = Math.max(0, (num >> 8 & 0x00FF) - amt);
+  const B = Math.max(0, (num & 0x0000FF) - amt);
+  return '#' + (0x1000000 + R*0x10000 + G*0x100 + B).toString(16).slice(1);
+}
+
+// ============ STATE ============
+let lovedBags = [];
+
+async function loadFavs(){
+  try{
+    const r = await window.storage.get('lovedBags');
+    if(r && r.value){
+      lovedBags = JSON.parse(r.value);
+    }
+  }catch(e){
+    lovedBags = [];
+  }
+}
+
+async function saveFavs(){
+  try{
+    await window.storage.set('lovedBags', JSON.stringify(lovedBags));
+  }catch(e){}
+}
+
+// ============ RENDER CARDS ============
+function renderCards(){
+  const lux = document.getElementById('cardsContainer');
+  const fur = document.getElementById('cardsContainer2');
+  lux.innerHTML = '';
+  fur.innerHTML = '';
+  bags.forEach(bag => {
+    const isLoved = lovedBags.includes(bag.n);
+    const tags = [];
+    tags.push(`<span class="tag">${bag.mat}</span>`);
+    tags.push(`<span class="tag dim">${bag.dim}</span>`);
+    if(bag.cap === 'spaziosa') tags.push(`<span class="tag cap">capiente ✓</span>`);
+    if(bag.cap === 'stretta') tags.push(`<span class="tag warn">stretta ⚠</span>`);
+
+    const card = `
+      <div class="card ${bag.pick ? 'pick' : ''}" data-n="${bag.n}" data-pick="${bag.pick}" data-cheap="${bag.priceNum < 40}" data-cap="${bag.cap === 'spaziosa'}" data-loved="${isLoved}">
+        <button class="heart-btn ${isLoved ? 'loved' : ''}" onclick="toggleLove(${bag.n}, event)" aria-label="Salva preferita">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9C1 9 2.5 5 6 5c2 0 3.5 1 4 2.5C10.5 6 12 5 14 5c3.5 0 5 4 3.5 7-2.5 4.5-9.5 9-9.5 9z"/></svg>
+        </button>
+        <div class="card-top">
+          ${bagSVG(bag.color, bag.shape)}
+          <div class="card-info">
+            <div class="card-num-row">
+              <div class="card-number">${bag.n}</div>
+              ${bag.pick ? '<span class="pick-badge">★ TOP</span>' : ''}
+            </div>
+            <div class="brand">${bag.brand} · ${bag.model}</div>
+            <div class="price">${bag.price}</div>
+          </div>
+        </div>
+        <div class="meta">${tags.join('')}</div>
+        <p class="desc">${bag.desc}</p>
+        <div class="why"><strong>Perché sì:</strong>${bag.why}</div>
+        <a href="${bag.url}" class="btn" target="_blank" rel="noopener">CERCA SU ${bag.shop} →</a>
+      </div>
+    `;
+    if(bag.sec === 'lux') lux.innerHTML += card;
+    else fur.innerHTML += card;
+  });
+}
+
+// ============ TOGGLE LOVE ============
+async function toggleLove(n, e){
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  const i = lovedBags.indexOf(n);
+  if(i === -1){
+    lovedBags.push(n);
+    btn.classList.add('loved');
+    showToast('❤ Salvata!');
+  } else {
+    lovedBags.splice(i, 1);
+    btn.classList.remove('loved');
+    showToast('Rimossa');
+  }
+  await saveFavs();
+  updateFavsUI();
+  // aggiorna data-loved della card
+  const card = btn.closest('.card');
+  card.dataset.loved = lovedBags.includes(n);
+}
+
+// ============ FAVORITES UI ============
+function updateFavsUI(){
+  const count = lovedBags.length;
+  document.getElementById('countLoved').textContent = count;
+  const bar = document.getElementById('favBar');
+  const text = document.getElementById('favBarText');
+
+  if(count > 0){
+    bar.classList.add('visible');
+    text.textContent = count === 1 ? '1 preferita' : `${count} preferite`;
+  } else {
+    bar.classList.remove('visible');
+  }
+
+  const favContent = document.getElementById('favContent');
+  if(count === 0){
+    favContent.innerHTML = '<p class="empty">Nessuna ancora salvata!<br>Tocca il cuoricino sulle borse che ti piacciono ✨</p>';
+  } else {
+    const items = lovedBags.map(n => {
+      const bag = bags.find(b => b.n === n);
+      return `<li><span>${bag.brand} · ${bag.model}</span><span class="fav-price">${bag.price}</span></li>`;
+    }).join('');
+    favContent.innerHTML = `
+      <ul class="fav-list">${items}</ul>
+      <button class="share-btn" onclick="downloadFavs()" style="background:var(--senape);color:var(--cioccolato);margin-bottom:8px;">
+        📝 SCARICA LISTA PER LE NOTE
+      </button>
+      <button class="share-btn" onclick="shareWA()">
+        💬 CONDIVIDI SU WHATSAPP
+      </button>
+    `;
+  }
+}
+
+// ============ FILTERS ============
+const filters = document.querySelectorAll('.nav-chip');
+filters.forEach(chip => {
+  chip.addEventListener('click', () => {
+    filters.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.dataset.filter;
+    document.querySelectorAll('.card').forEach(card => {
+      let show = false;
+      if(f === 'all') show = true;
+      else if(f === 'pick') show = card.dataset.pick === 'true';
+      else if(f === 'cheap') show = card.dataset.cheap === 'true';
+      else if(f === 'capienti') show = card.dataset.cap === 'true';
+      else if(f === 'loved') show = card.dataset.loved === 'true';
+      card.classList.toggle('hidden', !show);
+    });
+    if(f !== 'all'){
+      const firstVisible = document.querySelector('.card:not(.hidden)');
+      if(firstVisible){
+        setTimeout(() => firstVisible.scrollIntoView({behavior:'smooth', block:'start'}), 100);
+      }
+    }
+  });
+});
+
+// ============ TOAST ============
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+// ============ SHARE WHATSAPP ============
+function shareWA(){
+  const items = lovedBags.map(n => {
+    const bag = bags.find(b => b.n === n);
+    return `🍮 ${bag.brand} · ${bag.model} — ${bag.price}`;
+  }).join('\n');
+  const text = `Ho scelto le mie pochette preferite:\n\n${items}\n\nCosa ne pensi? 💌`;
+  const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+}
+
+// ============ PROGRESS BAR ============
+function updateProgress(){
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progressFill').style.width = scrolled + '%';
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+
+// ============ DOWNLOAD ============
+function downloadPage(){
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'guida-porschette.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('⬇ Scaricato!');
+}
+
+// ============ DOWNLOAD PREFERITE (LISTA TXT) ============
+function downloadFavs(){
+  if(lovedBags.length === 0){
+    showToast('Nessuna preferita!');
+    return;
+  }
+  let text = '🍮 LE MIE POCHETTE PREFERITE 🍮\n';
+  text += '═══════════════════════════════════\n\n';
+  lovedBags.forEach((n, i) => {
+    const bag = bags.find(b => b.n === n);
+    text += `${i+1}. ${bag.brand} · ${bag.model}\n`;
+    text += `   💰 ${bag.price}\n`;
+    text += `   📐 ${bag.dim} (${bag.mat})\n`;
+    text += `   🛍 ${bag.shop}\n`;
+    text += `   🔗 ${bag.url}\n\n`;
+  });
+  text += '═══════════════════════════════════\n';
+  text += 'Da abbinare ai tacchi caramello 👠✨\n';
+
+  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'le-mie-porschette.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('📝 Lista scaricata!');
+}
+
+// ============ MODAL ============
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('show');
+  try{
+    window.storage.set('modalSeen', 'true');
+  }catch(e){}
+}
+
+async function checkModal(){
+  try{
+    const r = await window.storage.get('modalSeen');
+    if(!r || !r.value){
+      setTimeout(() => {
+        document.getElementById('modalOverlay').classList.add('show');
+      }, 400);
+    }
+  }catch(e){
+    // Se non ha mai aperto la pagina, mostra il modal
+    setTimeout(() => {
+      document.getElementById('modalOverlay').classList.add('show');
+    }, 400);
+  }
+}
+
+// ============ INIT ============
+(async function init(){
+  await loadFavs();
+  renderCards();
+  updateFavsUI();
+  checkModal();
+})();
+</script>
+
+</body>
+</html>
